@@ -666,7 +666,7 @@ const events: Event[] = [
     image: "/images/flighsimulator.png",
     description:
       "Experience the thrill of aviation in our Flight Simulator event! Navigate the skies and put your piloting skills to the test.",
-    registrationLink: "https://unstop.com/p/flying-ace-indian-institute-of-engineering-science-and-technology-iiest-shibpur-1651772",
+    registrationLink: "",
     coordinators: [{ name: "Ramprasad Badana", year: "4th Year", phone: "+91 70930 30575" }, { name: "Samarth Kumar", year: "3rd Year", phone: "+91 89208 59432" }],
   },
   {
@@ -681,7 +681,7 @@ const events: Event[] = [
     image: "/images/skyWatching.png",
     description:
       "A captivating sky-watching experience, where you can discover constellations, planets, and celestial wonders while exploring the vast beauty of the cosmos.",
-    registrationLink: "https://unstop.com/p/stellar-odyssey-indian-institute-of-engineering-science-and-technology-iiest-shibpur-1651785",
+    registrationLink: "",
     coordinators: [{ name: "Pragya Mondal", year: "4th Year", phone: "+91 62907 40271" }, { name: "Pritam Saha", year: "3rd Year", phone: "+91 90026 60605" }],
   },
   {

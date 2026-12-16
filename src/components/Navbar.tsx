@@ -77,15 +77,13 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-2">
         <div className="flex items-center justify-between h-14 md:h-16">
-          <div className="flex-shrink-0 flex items-center gap-2.5">
+          <div className="flex-shrink-0">
             <img
-              src="/images/AES_LOGO.png"
-              alt="AES Logo"
-              className="w-auto h-9 md:h-11"
+              src="/images/abhiyantrix2027.png"
+              alt="Abhiyantrix 2027"
+              className="w-auto h-10 md:h-12"
+              style={{ filter: "drop-shadow(0 0 10px rgba(96,165,250,0.3))" }}
             />
-            <span className="text-sm md:text-base font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-400" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              ABHIYANTRIX
-            </span>
           </div>
 
           {/* Desktop Menu */}

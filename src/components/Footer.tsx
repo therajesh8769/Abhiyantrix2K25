@@ -14,16 +14,12 @@ export function Footer() {
 
           {/* ── Left Column: Logo + About + Secretary ── */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left">
-            <div className="flex items-center gap-3 mb-3">
-              <img
-                src="/images/AES_LOGO.png"
-                alt="AES Logo"
-                className="h-12 sm:h-14 w-auto"
-              />
-              <span className="text-lg sm:text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-cyan-400" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-                ABHIYANTRIX 2027
-              </span>
-            </div>
+            <img
+              src="/images/abhiyantrix2027.png"
+              alt="Abhiyantrix 2027"
+              className="h-14 sm:h-16 w-auto mb-3"
+              style={{ filter: "drop-shadow(0 0 10px rgba(96,165,250,0.3))" }}
+            />
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-5">
               Join us for the most innovative technical festival that pushes the boundaries of technology and creativity.
             </p>
@@ -35,7 +31,9 @@ export function Footer() {
               </h6>
               <div className="flex items-center gap-2 justify-center md:justify-start">
                 <Phone className="w-4 h-4 text-blue-400 flex-shrink-0" />
-                <span className="text-gray-400 text-sm">Ashutosh Singh</span>
+                <a href="tel:+918167693731" className="text-gray-400 text-sm hover:text-blue-400 transition-colors">
+                  Ashutosh Singh — 8167693731
+                </a>
               </div>
             </div>
 
@@ -46,7 +44,9 @@ export function Footer() {
               </h6>
               <div className="flex items-center gap-2 justify-center md:justify-start">
                 <Phone className="w-4 h-4 text-blue-400 flex-shrink-0" />
-                <span className="text-gray-400 text-sm">Vikas Dooldani</span>
+                <a href="tel:+919448239459" className="text-gray-400 text-sm hover:text-blue-400 transition-colors">
+                  Vikas Dooldani — 9448239459
+                </a>
               </div>
             </div>
           </div>
@@ -60,15 +60,15 @@ export function Footer() {
             <ul className="space-y-3 w-full max-w-sm">
               <li className="flex items-center gap-2 justify-center md:justify-end group hover:text-blue-400 transition-colors">
                 <Phone className="w-4 h-4 text-blue-400 group-hover:text-blue-300 flex-shrink-0" />
-                <span className="text-gray-400 text-sm group-hover:text-blue-400">
-                  Mehul Mehta
-                </span>
+                <a href="tel:+917973924794" className="text-gray-400 text-sm group-hover:text-blue-400">
+                  Mehul Mehta — 7973924794
+                </a>
               </li>
               <li className="flex items-center gap-2 justify-center md:justify-end group hover:text-blue-400 transition-colors">
                 <Phone className="w-4 h-4 text-blue-400 group-hover:text-blue-300 flex-shrink-0" />
-                <span className="text-gray-400 text-sm group-hover:text-blue-400">
-                  Bikram Patir
-                </span>
+                <a href="tel:+916000829733" className="text-gray-400 text-sm group-hover:text-blue-400">
+                  Bikram Patir — 6000829733
+                </a>
               </li>
               <li className="flex items-center gap-2 justify-center md:justify-end group hover:text-blue-400 transition-colors">
                 <Mail className="w-4 h-4 text-blue-400 group-hover:text-blue-300 flex-shrink-0" />
