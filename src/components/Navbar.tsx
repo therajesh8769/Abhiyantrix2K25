@@ -1,17 +1,17 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Home, Info, Calendar, Users, Menu, X, Banknote, Clock, Wrench, Building2, HelpCircle } from "lucide-react"
+import { Home, Info, Calendar, Users, Menu, X, Banknote, Clock, Wrench, HelpCircle, LogIn, User } from "lucide-react"
+import { Link } from "react-router-dom"
 import { TeamModal } from "./team-modal"
 import { teams } from "../data/teams"
+import { useAuth } from "../contexts/AuthContext"
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isTeamModalOpen, setIsTeamModalOpen] = useState(false)
-  // const [isLoggedIn, setIsLoggedIn] = useState(false)
-  // const [isLoginOpen, setIsLoginOpen] = useState(false)
-  // const [isRegistrationOpen, setIsRegistrationOpen] = useState(false)
+  const { user, loading } = useAuth()
 
   useEffect(() => {
     const handleScroll = () => {
@@ -22,17 +22,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // useEffect(() => {
-  //   const checkLoginStatus = () => {
-  //     const authData = localStorage.getItem("authData")
-  //     setIsLoggedIn(!!authData)
-  //   }
-
-  //   checkLoginStatus()
-  //   window.addEventListener("storage", checkLoginStatus)
-  //   return () => window.removeEventListener("storage", checkLoginStatus)
-  // }, [])
-
   const menuItems = [
     { icon: <Home className="w-4 h-4" />, label: "Home" },
     { icon: <Info className="w-4 h-4" />, label: "About" },
@@ -42,19 +31,7 @@ export function Navbar() {
     { icon: <Banknote className="w-4 h-4" />, label: "Sponsors" },
     { icon: <HelpCircle className="w-4 h-4" />, label: "FAQ" },
     { icon: <Users className="w-4 h-4" />, label: "Teams", action: () => setIsTeamModalOpen(true) },
-    // ...(isLoggedIn
-    //   ? [
-    //       { icon: <List className="w-4 h-4" />, label: 'Get Registration' },
-    //       { icon: <LogOut className="w-4 h-4" />, label: 'Logout' },
-    //     ]
-    //   : [{ icon: <LogIn className="w-4 h-4" />, label: 'Admin Login' }]),
   ]
-
-  // const handleLogout = () => {
-  //   localStorage.removeItem("authData")
-  //   setIsLoggedIn(false)
-  //   window.dispatchEvent(new Event("storage"))
-  // }
 
   const scrollToSection = (section: string, action?: () => void) => {
     if (action) {
@@ -98,6 +75,27 @@ export function Navbar() {
                 <span>{item.label}</span>
               </button>
             ))}
+
+            {/* Auth Button */}
+            {!loading && (
+              user ? (
+                <Link
+                  to="/profile"
+                  className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white text-sm font-semibold rounded-lg transition-all"
+                >
+                  <User className="w-4 h-4" />
+                  <span>Profile</span>
+                </Link>
+              ) : (
+                <Link
+                  to="/login"
+                  className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white text-sm font-semibold rounded-lg transition-all"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>Login</span>
+                </Link>
+              )
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -127,6 +125,29 @@ export function Navbar() {
                 <span>{item.label}</span>
               </button>
             ))}
+
+            {/* Mobile Auth Button */}
+            {!loading && (
+              user ? (
+                <Link
+                  to="/profile"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center space-x-2 px-3 py-2.5 text-blue-400 hover:text-blue-300 w-full text-left text-base font-medium"
+                >
+                  <User className="w-4 h-4" />
+                  <span>My Profile</span>
+                </Link>
+              ) : (
+                <Link
+                  to="/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center space-x-2 px-3 py-2.5 text-blue-400 hover:text-blue-300 w-full text-left text-base font-medium"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>Login / Register</span>
+                </Link>
+              )
+            )}
           </div>
         </div>
       )}
@@ -135,21 +156,6 @@ export function Navbar() {
       {isTeamModalOpen && (
         <TeamModal isOpen={isTeamModalOpen} onClose={() => setIsTeamModalOpen(false)} teams={teams} />
       )}
-
-      {/* {isLoginOpen && (
-        <LoginPage
-          onClose={() => setIsLoginOpen(false)}
-          onLoginSuccess={() => {
-            checkLoginStatus()
-            setIsLoginOpen(false)
-          }}
-        />
-      )} */}
-
-      {/* {isRegistrationOpen && (
-        <GetRegistration onClose={() => setIsRegistrationOpen(false)} />
-      )} */}
     </nav>
   )
 }
-
