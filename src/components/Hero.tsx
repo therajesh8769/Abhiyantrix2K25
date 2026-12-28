@@ -30,7 +30,7 @@ export function Hero() {
           {/* Edition badge */}
           <div>
             <span className="inline-block px-5 py-1.5 border border-cyan-400/30 rounded-full text-xs md:text-sm tracking-[0.3em] uppercase text-cyan-300/80 font-light" style={{ fontFamily: 'Orbitron, sans-serif' }}>
-              5th Edition
+              6th Edition
             </span>
           </div>
 

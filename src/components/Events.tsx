@@ -577,10 +577,14 @@
 "use client"
 
 import type React from "react"
-import { useState } from "react"
-import { Laptop, Bot, Rocket, Landmark, X, HelpCircle, Mic, Send, Monitor, Telescope, SmilePlus, Users, Calendar, MapPin, Trophy, Palette } from "lucide-react"
+import { useState, useEffect } from "react"
+import { Laptop, Bot, Rocket, Landmark, X, HelpCircle, Mic, Send, Monitor, Telescope, SmilePlus, Users, Calendar, MapPin, Trophy, Palette, CheckCircle } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
+import { useNavigate } from "react-router-dom"
 import { EventCard } from "./EventCard"
+import { EventRegistrationModal } from "./EventRegistrationModal"
+import { useAuth } from "../contexts/AuthContext"
+import { getRegisteredEvents } from "../lib/eventRegistration"
 
 interface Event {
   id: string
@@ -744,6 +748,35 @@ const events: Event[] = [
 
 export function Events() {
   const [selectedEvent, setSelectedEvent] = useState<Event | null>(null)
+  const [registerEvent, setRegisterEvent] = useState<string | null>(null)
+  const [registeredEvents, setRegisteredEvents] = useState<string[]>([])
+  const { user, profile } = useAuth()
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    if (profile?.abhiyantrix_id) {
+      getRegisteredEvents(profile.abhiyantrix_id).then(setRegisteredEvents);
+    } else {
+      setRegisteredEvents([]);
+    }
+  }, [profile?.abhiyantrix_id])
+
+  function refreshRegistrations() {
+    if (profile?.abhiyantrix_id) {
+      getRegisteredEvents(profile.abhiyantrix_id).then(setRegisteredEvents);
+    }
+  }
+
+  const isEventRegistered = (title: string) => registeredEvents.includes(title)
+
+  function handleRegisterClick(eventTitle: string) {
+    if (!user) {
+      navigate("/login")
+      return
+    }
+    if (isEventRegistered(eventTitle)) return
+    setRegisterEvent(eventTitle)
+  }
 
   return (
     <div className="relative inset-0 bg-cover bg-center">
@@ -771,6 +804,8 @@ export function Events() {
               event={event}
               index={index}
               onViewDetails={() => setSelectedEvent(event)}
+              isRegistered={isEventRegistered(event.title)}
+              onRegisterClick={() => handleRegisterClick(event.title)}
             />
           ))}
         </div>
@@ -882,20 +917,22 @@ export function Events() {
                     >
                       Close
                     </button>
-                    {selectedEvent.registrationLink ? (
-                      <a
-                        href={selectedEvent.registrationLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                    {isEventRegistered(selectedEvent.title) ? (
+                      <button
+                        onClick={() => { setSelectedEvent(null); navigate("/profile"); }}
+                        className="flex-1 px-4 py-2.5 rounded-lg bg-green-500/20 hover:bg-green-500/30 text-green-400 font-bold text-sm text-center border border-green-500/30 flex items-center justify-center gap-2 transition-colors"
+                      >
+                        <CheckCircle size={16} />
+                        Registered
+                      </button>
+                    ) : (
+                      <button
+                        onClick={() => { setSelectedEvent(null); handleRegisterClick(selectedEvent.title); }}
                         className="flex-1 px-4 py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold text-sm text-center transition-all shadow-md shadow-blue-500/20 flex items-center justify-center gap-2"
                       >
                         <Rocket size={16} />
-                        Register Now
-                      </a>
-                    ) : (
-                      <span className="flex-1 px-4 py-2.5 rounded-lg bg-gray-700/50 text-gray-400 font-bold text-sm text-center cursor-not-allowed flex items-center justify-center gap-2">
-                        Registration Coming Soon
-                      </span>
+                        {user ? 'Register Team' : 'Login to Register'}
+                      </button>
                     )}
                   </div>
                 </div>
@@ -903,6 +940,13 @@ export function Events() {
             </motion.div>
           )}
         </AnimatePresence>
+
+        <EventRegistrationModal
+          isOpen={registerEvent !== null}
+          onClose={() => setRegisterEvent(null)}
+          eventName={registerEvent ?? ""}
+          onSuccess={() => refreshRegistrations()}
+        />
       </div>
     </div>
   )

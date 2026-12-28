@@ -6,7 +6,7 @@ const faqs = [
   {
     question: "What is Abhiyantrix?",
     answer:
-      "Abhiyantrix is Kolkata's Largest Space Technology Fest, organized by the Aerospace Engineering Society (AES) of IIEST Shibpur. The 2027 edition marks the 5th year of this flagship technical festival.",
+      "Abhiyantrix is Kolkata's Largest Space Technology Fest, organized by the Aerospace Engineering Society (AES) of IIEST Shibpur. The 2027 edition marks the 6th year of this flagship technical festival, themed around Aerospace, Aircraft & Space.",
   },
   {
     question: "When and where will Abhiyantrix 2027 take place?",
@@ -14,9 +14,24 @@ const faqs = [
       "The dates and detailed venue for Abhiyantrix 2027 will be announced soon. It will be held at IIEST Shibpur, Howrah, West Bengal. Stay tuned to our social media for updates.",
   },
   {
-    question: "How can I register for events?",
+    question: "How do I register on the website?",
     answer:
-      "Registration details will be announced once event specifics are finalized. Keep an eye on our website and social media channels for registration links and deadlines.",
+      "Click the 'Login' button in the navbar, then 'Create Account'. Fill in your details (name, email, phone, college, year, branch) and set a password. After registering, you'll receive a verification email — click the link in it before logging in. Once verified, you'll get a unique Abhiyantrix ID (e.g. ABH2027RAH001).",
+  },
+  {
+    question: "What is an Abhiyantrix ID?",
+    answer:
+      "Every registered participant gets a unique Abhiyantrix ID (format: ABH2027 + first 3 letters of your name + a number). This ID is used for event registrations — your teammates will need your Abhiyantrix ID to add you to their team. You can find your ID on your Profile page and in the verification email.",
+  },
+  {
+    question: "How do I register for events?",
+    answer:
+      "After logging in, go to the Events section and click 'Register' on any event. You'll need to enter a team name, and you're automatically added as team leader. Add your teammates by entering their Abhiyantrix IDs. Once submitted, the registration is confirmed and visible on everyone's profile.",
+  },
+  {
+    question: "Can I edit my team after registering?",
+    answer:
+      "Yes! The team leader can add or remove members after registration. Go to your Profile page, find the event registration, and click the edit (pencil) icon. You can add new members using their Abhiyantrix ID or remove existing members. Only the team leader has edit access.",
   },
   {
     question: "Who can participate in Abhiyantrix?",
@@ -31,7 +46,7 @@ const faqs = [
   {
     question: "How can I contact the organizers?",
     answer:
-      "You can reach us at abhiyantrix.aes.iiest@gmail.com or through our Instagram and Facebook pages. Contact numbers will be shared once available.",
+      "You can reach us at abhiyantrix.aes.iiest@gmail.com or through our Instagram and Facebook pages. Secretary: Ashutosh Singh — 8167693731, Main Coordinators: Mehul Mehta — 7973924794, Bikram Patir — 6000829733.",
   },
 ]
 

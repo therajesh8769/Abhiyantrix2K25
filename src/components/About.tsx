@@ -39,7 +39,7 @@ export function About() {
           <p className="mt-5 leading-relaxed text-base md:text-lg text-gray-300">
             <span className="font-orbitron text-white font-semibold">Abhiyantrix 2027</span>{" "}
             marks the{" "}
-            <span className="text-cyan-400 font-semibold">5th Edition</span>{" "}
+            <span className="text-cyan-400 font-semibold">6th Edition</span>{" "}
             of this aerospace festival. The fest ignites technological curiosity, providing an inclusive platform for participants
             to come together and contribute to groundbreaking innovations in Aerospace, Aircraft and Space.
           </p>
